@@ -12,23 +12,23 @@ import static net.serenitybdd.screenplay.matchers.WebElementStateMatchers.isVisi
 
 public class Login implements Task {
 
-    private final String email;
+    private final String username;
     private final String password;
 
-    public Login(String email, String password) {
-        this.email = email;
+    public Login(String username, String password) {
+        this.username = username;
         this.password = password;
     }
 
-    public static Login withCredentials(String email, String password) {
-        return Tasks.instrumented(Login.class, email, password);
+    public static Login withCredentials(String username, String password) {
+        return Tasks.instrumented(Login.class, username, password);
     }
 
     @Override
     public <T extends Actor> void performAs(T actor) {
         actor.attemptsTo(
                 WaitUntil.the(HomePage.USER_FIELD, isVisible()).forNoMoreThan(10).seconds(),
-                Enter.theValue(email).into(HomePage.USER_FIELD),
+                Enter.theValue(username).into(HomePage.USER_FIELD),
                 Enter.theValue(password).into(HomePage.PASSWORD_FIELD),
                 Click.on(HomePage.LOGIN_BUTTON)
         );
